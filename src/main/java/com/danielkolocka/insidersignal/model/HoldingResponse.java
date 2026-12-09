@@ -1,4 +1,4 @@
-package com.DanielKolocka.insidersignal.model;
+package com.danielkolocka.insidersignal.model;
 
 public record HoldingResponse(String ticker, int shares) {
 }

@@ -1,4 +1,4 @@
-package com.DanielKolocka.insidersignal;
+package com.danielkolocka.insidersignal;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

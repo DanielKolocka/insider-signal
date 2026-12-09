@@ -1,6 +1,6 @@
-package com.DanielKolocka.insidersignal.service;
+package com.danielkolocka.insidersignal.service;
 
-import com.DanielKolocka.insidersignal.model.HoldingResponse;
+import com.danielkolocka.insidersignal.model.HoldingResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

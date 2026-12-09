@@ -1,7 +1,7 @@
-package com.DanielKolocka.insidersignal.controller;
+package com.danielkolocka.insidersignal.controller;
 
-import com.DanielKolocka.insidersignal.model.HoldingResponse;
-import com.DanielKolocka.insidersignal.service.HoldingService;
+import com.danielkolocka.insidersignal.model.HoldingResponse;
+import com.danielkolocka.insidersignal.service.HoldingService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
