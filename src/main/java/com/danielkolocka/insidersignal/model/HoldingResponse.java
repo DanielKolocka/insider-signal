@@ -1,4 +1,6 @@
 package com.danielkolocka.insidersignal.model;
 
-public record HoldingResponse(String ticker, int shares) {
+import java.math.BigDecimal;
+
+public record HoldingResponse(String ticker, BigDecimal shares) {
 }
