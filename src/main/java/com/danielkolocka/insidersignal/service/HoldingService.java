@@ -17,10 +17,6 @@ public class HoldingService {
     }
 
     public List<HoldingResponse> findAll() {
-//        HoldingResponse holding1 = new HoldingResponse("AFRM", 30);
-//        HoldingResponse holding2 = new HoldingResponse("AMZN", 15);
-//        HoldingResponse holding3 = new HoldingResponse("DAVE", 6);
-//        return List.of(holding1, holding2, holding3);
         List<Holding> holdings = holdingRepository.findAll();
         Stream<HoldingResponse> holdingResponses = holdings.stream().map(holding -> new HoldingResponse(holding.getTicker(), holding.getShares()));
         return holdingResponses.toList();
