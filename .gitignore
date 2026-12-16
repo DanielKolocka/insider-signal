@@ -36,5 +36,5 @@ build/
 .DS_Store
 
 ### Secrets ###
-.env.mcp.json
+.env
 .mcp.json
