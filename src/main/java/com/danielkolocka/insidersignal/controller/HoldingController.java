@@ -6,8 +6,10 @@ import com.danielkolocka.insidersignal.dto.UpdateHoldingRequest;
 import com.danielkolocka.insidersignal.service.HoldingService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -30,8 +32,10 @@ public class HoldingController {
     }
 
     @PostMapping
-    public HoldingResponse create(@Valid @RequestBody HoldingRequest req) {
-        return holdingService.create(req);
+    public ResponseEntity<HoldingResponse> create(@Valid @RequestBody HoldingRequest req) {
+        HoldingResponse holdingResponse = holdingService.create(req);
+        URI location = URI.create("/api/holdings/" + holdingResponse.ticker());
+        return ResponseEntity.created(location).body(holdingResponse);
     }
 
     @PutMapping("/{ticker}")

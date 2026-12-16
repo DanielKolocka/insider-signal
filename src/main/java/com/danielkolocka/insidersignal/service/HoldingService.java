@@ -23,20 +23,20 @@ public class HoldingService {
         this.holdingRepository = holdingRepository;
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public List<HoldingResponse> getAll() {
         List<Holding> holdings = holdingRepository.findAll();
         Stream<HoldingResponse> holdingResponses = holdings.stream().map(this::toResponse);
         return holdingResponses.toList();
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public HoldingResponse get(String ticker) {
         Optional<Holding> holding = holdingRepository.findByTicker(normalize(ticker));
         return holding.map(this::toResponse).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Holding doesn't exist: " + normalize(ticker)));
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public HoldingResponse create(HoldingRequest req) {
         String ticker = normalize(req.ticker());
         if (holdingRepository.existsByTicker(ticker)) {
@@ -46,7 +46,7 @@ public class HoldingService {
         return toResponse(holdingRepository.save(newHolding));
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public HoldingResponse update(String ticker, UpdateHoldingRequest req) {
         String stock = normalize(ticker);
         Holding holding = holdingRepository.findByTicker(stock)
