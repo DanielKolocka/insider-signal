@@ -18,8 +18,10 @@ public class Holding {
     @Column(nullable = false, precision = 20, scale = 8)
     private BigDecimal shares;
 
-    protected Holding() {
-
+    protected Holding() {}
+    public Holding( String ticker, BigDecimal shares) {
+        this.ticker = ticker;
+        this.shares = shares;
     }
 
     public Long getId() {
@@ -30,5 +32,8 @@ public class Holding {
     }
     public BigDecimal getShares() {
         return shares;
+    }
+    public void setShares(BigDecimal shares) {
+        this.shares = shares;
     }
 }
