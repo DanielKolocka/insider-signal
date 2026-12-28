@@ -77,16 +77,22 @@ public class HoldingService {
     private HoldingResponse toResponse(Holding holding) {
         BigDecimal shares = holding.getShares();
         BigDecimal avgCost = holding.getAvg_cost();
-        BigDecimal price = priceProvider.getPrice(holding.getTicker());
-
-        BigDecimal marketValue = shares.multiply(price);
         BigDecimal costBasis = shares.multiply(avgCost);
-        BigDecimal pnl = marketValue.subtract(costBasis);
 
-        // No percentage when there is no cost basis (avg_cost of 0) to divide by
-        BigDecimal pnlPercentage = costBasis.signum() == 0
-                ? null
-                : pnl.multiply(HUNDRED).divide(costBasis.abs(), 4, RoundingMode.HALF_UP);
+        // Price is null when Finnhub is down or doesn't know the ticker
+        BigDecimal price = priceProvider.getPrice(holding.getTicker()).orElse(null);
+
+        BigDecimal marketValue = null;
+        BigDecimal pnl = null;
+        BigDecimal pnlPercentage = null;
+        if (price != null) {
+            marketValue = shares.multiply(price);
+            pnl = marketValue.subtract(costBasis);
+            // No percentage when there is no cost basis (avg_cost of 0) to divide by
+            if (costBasis.signum() != 0) {
+                pnlPercentage = pnl.multiply(HUNDRED).divide(costBasis.abs(), 4, RoundingMode.HALF_UP);
+            }
+        }
 
         return new HoldingResponse(holding.getTicker(), shares, avgCost,
                 price, marketValue, costBasis, pnl, pnlPercentage);
